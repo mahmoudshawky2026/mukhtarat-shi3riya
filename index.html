@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="makhtuta" data-font="amiri" data-fontsize="medium">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختاراتي الشعرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&family=Scheherazade+New:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== شاشة الافتتاح 3D ===== -->
+<div id="splash" class="splash">
+  <div class="splash-moon"></div>
+  <div class="splash-rings"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+  <div class="splash-inner">
+    <div class="splash-title">مختاراتي الشعرية</div>
+    <div class="splash-sub">قصائد مسموعة • النص والشرح بيتاً بيتاً</div>
+    <div class="splash-cards">
+      <div class="splash-card sc-makhtuta"><span class="sc-name">المخطوطة</span><span class="sc-desc">ورق عاجي وحبر بني</span></div>
+      <div class="splash-card sc-layl"><span class="sc-name">الليل</span><span class="sc-desc">سماء كحلية وقمر</span></div>
+      <div class="splash-card sc-asri"><span class="sc-name">عصري</span><span class="sc-desc">أبيض دافئ وتراكوتا</span></div>
+    </div>
+    <button id="splash-enter" class="glass-btn splash-enter">دخول إلى التطبيق</button>
+  </div>
+</div>
+
+<header class="app-header">
+  <h1>مختاراتي الشعرية</h1>
+  <p class="tagline">قصائد مسموعة — ٦٤ تسجيلاً • ٧ ساعات و٤٤ دقيقة</p>
+</header>
+
+<main id="main">
+  <!-- ===== الرئيسية ===== -->
+  <section id="view-home" class="view active">
+    <div class="search-box">
+      <input id="home-search" type="search" placeholder="ابحث عن قصيدة أو شاعر أو ملقٍ…" aria-label="بحث">
+    </div>
+    <div id="daily-card"></div>
+    <div id="resume-card"></div>
+    <div id="favs-section"></div>
+    <div id="playlists-section"></div>
+    <div id="home-groups"></div>
+  </section>
+
+  <!-- ===== ديوان المتنبي ===== -->
+  <section id="view-diwan" class="view">
+    <div class="view-head">
+      <h2>ديوان المتنبي</h2>
+      <p class="view-sub">٣٢٣ قصيدة • ٥٥٧٨ بيتاً • ٣٠٧٨ بيتاً بشرح</p>
+    </div>
+    <div class="search-box">
+      <input id="diwan-search" type="search" placeholder="ابحث في مطالع القصائد…" aria-label="بحث في الديوان">
+    </div>
+    <div id="diwan-list" class="diwan-list"></div>
+  </section>
+
+  <!-- ===== قصيدة من الديوان ===== -->
+  <section id="view-diwan-poem" class="view">
+    <button class="back-btn glass-btn" data-back="diwan">‹ رجوع إلى الديوان</button>
+    <div id="diwan-poem-body"></div>
+  </section>
+
+  <!-- ===== المشغّل (شاشة ثابتة) ===== -->
+  <section id="view-player" class="view">
+    <button class="back-btn glass-btn" data-back="home">‹ رجوع</button>
+    <div id="player-body"></div>
+  </section>
+
+  <!-- ===== الإعدادات ===== -->
+  <section id="view-settings" class="view">
+    <div class="view-head">
+      <h2>الإعدادات</h2>
+    </div>
+
+    <div class="settings-block">
+      <h3>حسابي</h3>
+      <div class="account-row">
+        <label class="account-photo" for="account-photo-input" title="تغيير الصورة">
+          <img id="account-photo-img" src="founder.jpg" alt="صورة الحساب" onerror="this.style.display='none'">
+          <span id="account-photo-fallback">📷</span>
+        </label>
+        <input id="account-photo-input" type="file" accept="image/*" hidden>
+        <input id="account-name" type="text" placeholder="اسمك" aria-label="اسم الحساب">
+      </div>
+      <p class="hint">الصورة والاسم يُحفَظان في النسخة الاحتياطية.</p>
+    </div>
+
+    <div class="settings-block">
+      <h3>الثيم (شكل التطبيق)</h3>
+      <p class="hint">اختر الشكل الذي يعجبك — يُحفَظ ويُطبَّق على التطبيق كله.</p>
+      <div id="theme-list" class="theme-list"></div>
+    </div>
+
+    <div class="settings-block">
+      <h3>الخط</h3>
+      <p class="hint">نوع الخط</p>
+      <div id="font-list" class="chip-row"></div>
+      <p class="hint">حجم الخط</p>
+      <div id="font-size-list" class="chip-row"></div>
+    </div>
+
+    <div class="settings-block">
+      <h3>التشغيل</h3>
+      <p class="hint">سرعة التشغيل</p>
+      <div id="speed-list" class="chip-row"></div>
+      <p class="hint">مؤقت النوم — يتوقف الصوت بعد المدة</p>
+      <div id="sleep-list" class="chip-row"></div>
+    </div>
+
+    <div class="settings-block">
+      <h3>النسخ الاحتياطي</h3>
+      <p class="hint">يحفظ النسخة إعداداتك ومفضلاتك وقوائمك وموضع استئناف الاستماع.</p>
+      <div class="btn-row">
+        <button id="backup-save" class="glass-btn">💾 حفظ نسخة احتياطية</button>
+        <button id="backup-restore" class="glass-btn">📥 استعادة نسخة</button>
+        <input id="backup-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+
+    <div class="settings-block">
+      <h3>التنزيلات</h3>
+      <p class="hint">تنزيل المقاطع الـ ٦٤ كلها دفعة واحدة للاستماع دون إنترنت.</p>
+      <button id="download-all" class="glass-btn">⬇ تحميل الكل (٦٤ تسجيلاً)</button>
+      <p id="download-all-status" class="hint"></p>
+    </div>
+
+    <div class="settings-block">
+      <h3>الدعم</h3>
+      <div class="support-box">
+        <img id="support-photo" src="founder.jpg" alt="Abo Zezo" onerror="this.style.display='none'">
+        <div>
+          <div class="support-name">Abo Zezo</div>
+          <div class="support-desc">صاحب الفكرة — ديوان العرب ومختاراتي الشعرية</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="glass-btn link-btn" href="https://whatsapp.com/channel/0029VbEU6HvBA1f68EVFIf1e" target="_blank" rel="noopener">واتساب</a>
+        <a class="glass-btn link-btn" href="https://www.facebook.com/share/1A4uvrkynG/" target="_blank" rel="noopener">فيسبوك</a>
+        <a class="glass-btn link-btn" href="https://t.me/Deewan_alarab" target="_blank" rel="noopener">تيليجرام</a>
+      </div>
+    </div>
+
+    <div class="settings-block">
+      <h3>حول التطبيق</h3>
+      <p>«مختاراتي الشعرية» — قصائد عربية مسموعة بصوت بشري، مع نص القصيدة كاملاً أثناء الاستماع وشرح أبيات ديوان المتنبي بيتاً بيتاً.</p>
+      <p>٦٤ تسجيلاً صوتياً: ١٠ معلقات، ٤٨ قصيدة للمتنبي، ٦ قصائد متنوعة — بإلقاء عبد المجيد مجذوب وآخرين. تُبثّ التسجيلات من الإنترنت، مع إمكانية تنزيلها للاستماع دون إنترنت، ولا تُضمَّن داخل التطبيق حتى يبقى خفيفاً.</p>
+      <p>الشروحات من الملف المدمج (مصدر الشرح المتصل: «الوساطة بين المتنبي وخصومه»)، والبيت الذي لا شرح له يظهر «الشرح قيد الإعداد».</p>
+      <p class="hint">ملاحظة: تظليل البيت المقروء أثناء الاستماع تقديري حسب زمن التشغيل — المزامنة الدقيقة بيتاً بيتاً تحتاج توقيتات غير متوفرة في البيانات حالياً. في ثيم «عصري» لا تظليل، لأن البيت يتحرك إلى منتصف الإطار تلقائياً.</p>
+      <button id="guide-btn" class="glass-btn">📖 تنزيل دليل الاستخدام</button>
+      <p id="guide-note" class="hint" hidden>دليل الاستخدام قيد الإعداد، وسيتاح تنزيله من هنا فور جاهزيته إن شاء الله.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button data-nav="home" class="nav-btn glass-btn active">🏠<span>الرئيسية</span></button>
+  <button data-nav="diwan" class="nav-btn glass-btn">📖<span>ديوان المتنبي</span></button>
+  <button data-nav="settings" class="nav-btn glass-btn">⚙️<span>الإعدادات</span></button>
+</nav>
+
+<!-- نافذة منبثقة لشرح البيت (احتياطية) -->
+<div id="expl-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button id="modal-close" class="modal-close" aria-label="إغلاق">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
