@@ -1,19 +1,66 @@
-/* «مختاراتي الشعرية» — التصميم النهائي المعتمد (الثيمات الثلاثة + أزرار زجاجية 3D) */
+/* «مختاراتي الشعرية» — التصميم النهائي المعتمد (الثيمات الثلاثة)
+   v1.3: أزرار مسطحة بلون الثيم في الرئيسية والمشغّل كما في الأشكال
+   التخيلية الأولية حرفياً — الزجاجي 3D بقي فقط في شريط التنقل السفلي
+   وداخل الإعدادات. */
 * { box-sizing: border-box; }
+html { height: 100%; overflow-x: hidden; } /* سلسلة ارتفاع 100% للمشغّل + لا تمرير أفقي إطلاقاً */
 html, body { margin: 0; padding: 0; }
 body {
   font-family: var(--font, "Amiri", "Noto Naskh Arabic", serif);
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
-  padding-bottom: 78px; /* مكان شريط التنقل السفلي */
+  padding-bottom: 100px; /* مكان شريط التنقل السفلي + مساحة الأمان */
+  overflow-x: hidden; /* حزام أمان: أي عنصر عريض لا يحرّك الصفحة أفقياً */
+  overscroll-behavior-x: none;
 }
 
-/* ===== الخط الديواني (ملف محلي: fonts/layla-diwani.woff2) ===== */
+/* ===== خط الديواني: Gulzar (مثل ديوان العرب تماماً) + Aref Ruqaa احتياطياً =====
+   ملفات محلية في fonts/ — تعمل دون إنترنت في الـ APK. */
 @font-face {
-  font-family: "Layla Diwani";
-  src: url("fonts/layla-diwani.woff2") format("woff2");
-  font-display: swap;
+  font-family: "Gulzar"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/gulzar-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: "Gulzar"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/gulzar-latin-ext-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Gulzar"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/gulzar-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Aref Ruqaa"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/aref-ruqaa-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: "Aref Ruqaa"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/aref-ruqaa-latin-ext-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Aref Ruqaa"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/aref-ruqaa-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Aref Ruqaa"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/aref-ruqaa-arabic-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: "Aref Ruqaa"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/aref-ruqaa-latin-ext-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Aref Ruqaa"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/aref-ruqaa-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ===== الخطوط ===== */
@@ -22,7 +69,7 @@ body {
 [data-font="ruqaa"] { --font: "Aref Ruqaa", "Amiri", serif; }
 [data-font="scheherazade"] { --font: "Scheherazade New", "Amiri", serif; }
 [data-font="cairo"] { --font: "Cairo", "Noto Naskh Arabic", sans-serif; }
-[data-font="diwani"] { --font: "Layla Diwani", "Amiri", serif; }
+[data-font="diwani"] { --font: "Gulzar", "Aref Ruqaa", serif; } /* نفس تعريف ديوان العرب حرفياً */
 
 /* ===== أحجام الخط ===== */
 [data-fontsize="small"] { --verse-size: 1.02rem; --title-size: 1.25rem; }
@@ -35,7 +82,7 @@ body {
   --bg: #F5EDD8; --surface: #FBF6E9; --surface2: #EFE4C8;
   --ink: #3B2A1A; --muted: #7A6A52; --accent: #A67C2E;
   --accent-soft: rgba(166, 124, 46, .14); --border: #D8C9A3;
-  --active-bg: #F0E2B8; --active-border: #A67C2E;
+  --active-bg: #EAD693; --active-border: #A67C2E;
   --btn-text: #FFF8E7; --shadow: rgba(59, 42, 26, .18);
   --glass: linear-gradient(180deg, rgba(214, 178, 94, .55), rgba(166, 124, 46, .45));
   --glass-border: rgba(120, 88, 30, .55); --glass-text: #3B2A1A;
@@ -45,24 +92,49 @@ body {
   --bg: #0B1035; --surface: #10163F; --surface2: #161D4E;
   --ink: #F2F4FF; --muted: #C9D2F2; --accent: #D7DEFF;
   --accent-soft: rgba(174, 182, 214, .16); --border: #3A4488;
-  --active-bg: #232B63; --active-border: #D7DEFF;
+  --active-bg: #2E3A75; --active-border: #D7DEFF;
   --btn-text: #0B1035; --shadow: rgba(0, 0, 0, .45);
   --glass: linear-gradient(180deg, rgba(232, 238, 255, .38), rgba(174, 182, 214, .28));
   --glass-border: rgba(215, 222, 255, .55); --glass-text: #F2F4FF;
   --glass-hi: rgba(255, 255, 255, .55);
+  --sw-ring: rgba(242, 244, 255, .6); /* v1.7: حلقة فاتحة حول نقاط الألوان في الثيمات الداكنة */
 }
 [data-theme="asri"] {
   --bg: #FAF6EF; --surface: #FFFFFF; --surface2: #F3EDE0;
   --ink: #1E1B16; --muted: #7A7268; --accent: #C96F3B;
   --accent-soft: rgba(201, 111, 59, .12); --border: #E5DCCB;
-  --active-bg: #FBE9DC; --active-border: #C96F3B;
+  --active-bg: #FADFCB; --active-border: #C96F3B;
   --btn-text: #FFFFFF; --shadow: rgba(30, 27, 22, .12);
   --glass: linear-gradient(180deg, rgba(226, 138, 84, .5), rgba(201, 111, 59, .42));
   --glass-border: rgba(150, 78, 32, .5); --glass-text: #FFFFFF;
   --glass-hi: rgba(255, 255, 255, .6);
 }
+/* v1.7: ثيما «ديوان العرب» — ألوان منسوخة من الديوان حرفياً (بموافقة أبو زيزو) */
+[data-theme="dakin"] {
+  --bg: #08231d; --surface: #0e382e; --surface2: #114034;
+  --ink: #f4ecd4; --muted: #c9bc97; --accent: #c9a44c;
+  --accent-soft: rgba(201, 164, 76, .16); --border: #1f5747;
+  --active-bg: #14532d; --active-border: #c9a44c;
+  --btn-text: #08231d; --shadow: rgba(0, 0, 0, .45);
+  --glass: linear-gradient(180deg, rgba(236, 210, 140, .5), rgba(201, 164, 76, .42));
+  --glass-border: rgba(201, 164, 76, .55); --glass-text: #f4ecd4;
+  --glass-hi: rgba(255, 248, 231, .55);
+  --sw-ring: rgba(244, 236, 212, .65);
+}
+[data-theme="layl-dhahabi"] {
+  --bg: #08080a; --surface: #15151a; --surface2: #1b1b21;
+  --ink: #efe7d2; --muted: #a99e83; --accent: #d4af37;
+  --accent-soft: rgba(212, 175, 55, .16); --border: #2b2b33;
+  --active-bg: #3a2f10; --active-border: #d4af37;
+  --btn-text: #08080a; --shadow: rgba(0, 0, 0, .45);
+  --glass: linear-gradient(180deg, rgba(232, 205, 120, .5), rgba(212, 175, 55, .42));
+  --glass-border: rgba(212, 175, 55, .55); --glass-text: #efe7d2;
+  --glass-hi: rgba(255, 255, 255, .5);
+  --sw-ring: rgba(239, 231, 210, .6);
+}
 
-/* ===== أزرار زجاجية 3D (كل الأزرار في كل الثيمات) ===== */
+/* ===== أزرار زجاجية 3D — فقط شريط التنقل السفلي وداخل الإعدادات (v1.3) =====
+   الرئيسية والمشغّل والديوان ونوافذها تستخدم .flat-btn المسطحة أدناه. */
 .glass-btn {
   background: var(--glass);
   border: 1px solid var(--glass-border);
@@ -89,57 +161,118 @@ body {
 }
 .glass-btn:disabled { opacity: .55; cursor: default; }
 
-/* ===== شاشة الافتتاح 3D ===== */
+/* ===== شاشة الافتتاح 3D — نفس تصميم معاينة الويب (v1.2) =====
+   كانت نسخة التطبيق أبسط بكثير: قمر صغير أبيض بلا هلال، بلا خلفية
+   نجوم، بلا بيت المتنبي، بطاقات كبيرة وصفية، وزر «دخول إلى التطبيق»
+   زجاجي باهت — فبدت سيئة مقارنة بالويب (فيديو المقارنة 16:50 EET).
+   هذا هو تصميم المعاينة نفسه (القمر المُهلَّل المتحرك مع الحلقات
+   الذهبية، والبيت، وبطاقات الثيمات الثلاث المائلة، وزر «ابدأ
+   الاستماع» الذهبي)، مع تصغير مدروس للشاشات القصيرة (640px) حتى
+   يبقى الزر داخل الشاشة. */
 .splash {
-  position: fixed; inset: 0; z-index: 200;
-  display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(circle at 50% 18%, #1C245C 0%, #0B1035 55%, #070A24 100%);
-  color: #F2F4FF; overflow: hidden;
-  transition: opacity .45s, visibility .45s;
+  position: fixed; inset: 0; z-index: 200; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 28px 22px calc(28px + env(safe-area-inset-bottom, 0px));
+  text-align: center; color: #F6EFDB; cursor: pointer;
+  background:
+    radial-gradient(1.6px 1.6px at 14% 16%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 84% 12%, #ffe9b0 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 70% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 24% 40%, #cfd8ff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 92% 52%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 8% 66%, #ffe9b0 50%, transparent 51%),
+    radial-gradient(120% 75% at 50% 0%, #232D72 0%, #0C123F 52%, #05081F 100%);
+  transition: opacity .65s ease, visibility 0s .65s;
 }
 .splash.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.splash-stage { position: relative; width: min(300px, 76vw); aspect-ratio: 1; perspective: 900px; flex: none; }
 .splash-moon {
-  position: absolute; top: 7%; left: 50%; transform: translateX(-50%);
-  width: 110px; height: 110px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 35%, #FFFFFF 0%, #F2F4FF 45%, #C9D2F2 75%, #AEB6D6 100%);
-  box-shadow: 0 0 60px 18px rgba(242, 244, 255, .35), 0 0 120px 40px rgba(174, 182, 214, .18);
-  animation: moonFloat 5s ease-in-out infinite;
+  position: absolute; inset: 12%; border-radius: 50%;
+  background:
+    radial-gradient(circle at 68% 62%, rgba(10,15,56,0) 0 34%, rgba(10,15,56,.5) 62%, rgba(6,10,42,.9) 100%),
+    radial-gradient(circle at 32% 30%, #FFFFFF 0%, #E4E9FF 34%, #A9B6EE 62%, #46539F 100%);
+  box-shadow: 0 0 0 1px rgba(230,238,255,.55), 0 0 64px rgba(195,210,255,.55), inset -22px -12px 52px rgba(10,15,56,.55);
+  animation: splash-float 4.5s ease-in-out infinite;
 }
-@keyframes moonFloat { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
-.splash-rings { position: absolute; top: 7%; left: 50%; transform: translateX(-50%); width: 110px; height: 110px; pointer-events: none; }
-.splash-rings .ring {
+.splash-moon::before {
+  content: ""; position: absolute; inset: 15% 11% 9% 30%; border-radius: 50%;
+  border-inline-end: 9px solid rgba(255,255,255,.95); transform: rotate(-24deg);
+  filter: drop-shadow(0 0 9px rgba(255,255,255,.85));
+}
+.splash-ring {
   position: absolute; inset: 0; border-radius: 50%;
-  border: 1.5px solid rgba(215, 222, 255, .35);
-  animation: ringSpin 14s linear infinite;
+  border: 2px solid rgba(217,180,95,.85);
+  box-shadow: 0 0 22px rgba(217,180,95,.35), inset 0 0 22px rgba(217,180,95,.22);
+  transform-style: preserve-3d;
+  animation: splash-orbit 7s linear infinite;
 }
-.splash-rings .r1 { inset: -22px; border-style: dashed; }
-.splash-rings .r2 { inset: -44px; border-color: rgba(215, 222, 255, .2); animation-duration: 22s; animation-direction: reverse; }
-.splash-rings .r3 { inset: -66px; border-style: dotted; border-color: rgba(215, 222, 255, .14); animation-duration: 30s; }
-@keyframes ringSpin { to { transform: rotate(360deg); } }
-.splash-inner { position: relative; text-align: center; padding: 24px 18px; margin-top: 120px; max-width: 520px; }
+.splash-ring.r2 { inset: 5%; border-color: rgba(220,230,255,.55); animation-duration: 11s; animation-direction: reverse; }
+.splash-ring::after {
+  content: "✦"; position: absolute; top: -13px; left: 50%; color: #F3D98B;
+  font-size: 1.25rem; text-shadow: 0 0 12px rgba(243,217,139,.95);
+}
+@keyframes splash-orbit {
+  from { transform: rotateX(68deg) rotateZ(0deg); }
+  to   { transform: rotateX(68deg) rotateZ(360deg); }
+}
+@keyframes splash-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.025); }
+}
 .splash-title {
-  font-size: 2.1rem; font-weight: bold; line-height: 1.5;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, .5);
-  animation: splashUp .7s ease both;
+  margin: 4px 0 0; font-family: "Aref Ruqaa", "Amiri", serif;
+  font-size: clamp(2.3rem, 10vw, 3.4rem); line-height: 1.45; color: #FBF3DC;
+  text-shadow: 0 3px 0 rgba(122,90,32,.55), 0 10px 30px rgba(0,0,0,.55);
+  animation: splash-rise .9s ease both .15s;
 }
-.splash-sub { color: #C9D2F2; font-size: 1rem; margin: 8px 0 22px; animation: splashUp .7s .15s ease both; }
-@keyframes splashUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-.splash-cards { display: flex; gap: 10px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
-.splash-card {
-  flex: 1; min-width: 100px; border-radius: 16px; padding: 14px 10px;
-  display: flex; flex-direction: column; gap: 4px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 16px rgba(0, 0, 0, .35);
-  animation: splashUp .7s .3s ease both;
+.splash-verse {
+  font-family: "Amiri", serif; font-size: 1.22rem; line-height: 1.9; color: #D9DEFF;
+  animation: splash-rise .9s ease both .35s;
 }
-.splash-card .sc-name { font-weight: bold; font-size: 1.05rem; }
-.splash-card .sc-desc { font-size: .82rem; opacity: .9; }
-.sc-makhtuta { background: linear-gradient(180deg, #FBF6E9, #EFE4C8); color: #3B2A1A; border: 1px solid #A67C2E; }
-.sc-layl { background: linear-gradient(180deg, #232B63, #151B4D); color: #F2F4FF; border: 1px solid #AEB6D6; }
-.sc-asri { background: linear-gradient(180deg, #FFFFFF, #F3EDE0); color: #1E1B16; border: 1px solid #C96F3B; }
+.splash-sub { color: #AEB6D6; font-size: .98rem; animation: splash-rise .9s ease both .5s; }
+@keyframes splash-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.splash-frames { display: flex; gap: 10px; margin-top: 8px; perspective: 700px; animation: splash-rise .9s ease both .65s; }
+.splash-frame {
+  width: 64px; height: 88px; border-radius: 12px; padding: 8px 6px;
+  font-family: "Amiri", serif; font-size: .82rem; line-height: 1.5;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  box-shadow: 0 16px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.splash-frame.f-makhtuta { background: linear-gradient(170deg, #FBF3DC, #EBD9AC); color: #5A3D16; border: 1px solid #B98A34; transform: rotateY(24deg) rotateZ(-4deg); }
+.splash-frame.f-layl { background: linear-gradient(170deg, #26306E, #0C123F); color: #F4F6FF; border: 1px solid rgba(205,218,255,.6); transform: translateY(-8px) scale(1.06); z-index: 1; }
+.splash-frame.f-asri { background: linear-gradient(170deg, #FFFDF8, #F3E7D3); color: #211D18; border: 1px solid #E0CDB2; transform: rotateY(-24deg) rotateZ(4deg); }
+.splash-frame .sf-moon { width: 26px; height: 26px; border-radius: 50%; margin-bottom: auto; }
+.f-makhtuta .sf-moon { background: radial-gradient(circle at 35% 30%, #F7E3AC, #B98A34); }
+.f-layl .sf-moon { background: radial-gradient(circle at 35% 30%, #fff, #8FA0E8); box-shadow: 0 0 14px rgba(220,230,255,.8); }
+.f-asri .sf-moon { background: #C85A2E; }
 .splash-enter {
-  font-size: 1.1rem; padding: 13px 34px; border-radius: 22px;
-  background: linear-gradient(180deg, rgba(232, 238, 255, .4), rgba(174, 182, 214, .3));
-  border-color: rgba(215, 222, 255, .6); color: #F2F4FF;
+  margin-top: 14px; min-height: 54px; padding: 12px 42px; border-radius: 999px;
+  font-family: inherit; font-size: 1.12rem; font-weight: 700; cursor: pointer;
+  color: #2A1E08; border: 1px solid rgba(255,244,200,.9);
+  background: linear-gradient(165deg, #FFF3C4, #E3BC5E 55%, #B98A34);
+  box-shadow: 0 16px 32px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.9), inset 0 -8px 14px rgba(122,90,32,.4);
+  animation: splash-rise .9s ease both .8s;
+}
+.splash-enter:active { transform: translateY(2px); }
+/* شاشات قصيرة (640px): صغّر المرحلة والعناوين والبطاقات حتى يبقى زر
+   «ابدأ الاستماع» داخل الشاشة دون قصّ — التصميم الكامل أطول من 640px */
+@media (max-height: 700px) {
+  .splash { gap: 8px; padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .splash-stage { width: min(200px, 58vw); }
+  .splash-title { font-size: 1.9rem; }
+  .splash-verse { font-size: 1.05rem; line-height: 1.7; }
+  .splash-sub { font-size: .88rem; }
+  .splash-frames { margin-top: 4px; }
+  .splash-frame { width: 56px; height: 76px; }
+  .splash-enter { margin-top: 8px; min-height: 48px; padding: 10px 36px; font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-ring, .splash-moon, .splash-title, .splash-verse,
+  .splash-sub, .splash-frames, .splash-enter { animation: none; }
+  .splash { transition: none; }
 }
 
 /* ===== الترويسة ===== */
@@ -151,8 +284,21 @@ body {
 .app-header h1 { margin: 0; font-size: 1.7rem; color: var(--ink); }
 .app-header .tagline { margin: 6px 0 4px; color: var(--muted); font-size: .92rem; }
 
+/* ===== المشغّل: شاشة ثابتة تنتهي فوق شريط التنقل =====
+   عند فتح المشغّل يُقفل تمرير الصفحة، ويأخذ العرض ارتفاع الشاشة كاملاً
+   ناقص شريط التنقل، فيتمدد إطار الأبيات بالمرونة المتبقية فقط — فلا يمتد
+   أي محتوى (أزرار النص/الشرح، التلميح، آخر الأبيات) خلف الشريط.
+   ملاحظة v1.1: لا 100dvh هنا — WebView قديم على بعض الهواتف لا يفهم dvh
+   فيسقط الارتفاع كله ويفيض المشغّل خلف الشريط. سلسلة 100% (html → body
+   → main → view → card → wrap) تعمل في كل إصدارات WebView. */
+body.player-open { height: 100%; padding-bottom: 0; overflow: hidden; display: flex; flex-direction: column; }
+body.player-open .app-header { display: none; } /* المشغّل شاشة كاملة: العنوان مكرر مع عنوان القصيدة */
+body.player-open #main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+body.player-open #view-player.active { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+body.player-open #player-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
 /* ===== العروض ===== */
-.view { display: none; max-width: 520px; margin: 0 auto; padding: 14px 14px 20px; }
+.view { display: none; width: 100%; max-width: 520px; margin: 0 auto; padding: 14px 14px 20px; }
 .view.active { display: block; }
 .view-head h2 { margin: 4px 0; font-size: 1.35rem; }
 .view-sub { color: var(--muted); margin: 0 0 10px; font-size: .9rem; }
@@ -180,7 +326,7 @@ body {
   display: flex; align-items: center; gap: 10px;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 14px; padding: 12px; margin-bottom: 10px;
-  box-shadow: 0 1px 4px var(--shadow); cursor: pointer;
+  cursor: pointer; /* v1.3: بطاقة مسطحة بلا ظل — كما في الأشكال التخيلية */
 }
 .rec-row .rec-info { flex: 1; min-width: 0; }
 .rec-row .rec-title { font-weight: bold; font-size: 1.05rem; line-height: 1.6; }
@@ -191,11 +337,15 @@ body {
   color: var(--muted); padding: 4px; font-family: inherit;
 }
 .rec-row .fav-ico.on { color: #D33; }
+/* v1.4-rev: زر التشغيل في صف القائمة على اليسار في الثيمات الثلاث كما في
+   عصري — كان على اليمين في المخطوطة والليل ملاصقاً لحدّ البطاقة فيبدو مقصوصاً. */
+.rec-row .play-btn { order: 3; }
 .play-btn {
   flex: none; width: 46px; height: 46px; border-radius: 50%;
   border: none; background: var(--accent); color: var(--btn-text);
   font-size: 1.15rem; cursor: pointer; line-height: 1;
-  box-shadow: inset 0 1px 0 var(--glass-hi), 0 3px 8px var(--shadow);
+  /* v1.3: قرص مصمت مسطح بلا لمعة علوية ولا ظل — زر التشغيل في
+     الأشكال التخيلية قرص ذهبي/أبيض/تراكوتا مصمت، لا زر بارز. */
 }
 .play-btn.big { width: 72px; height: 72px; font-size: 1.7rem; }
 
@@ -203,12 +353,12 @@ body {
 .hero-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 16px; padding: 14px; margin-bottom: 12px;
-  box-shadow: 0 2px 8px var(--shadow);
+  /* v1.3: بطاقة مسطحة بلا ظل */
 }
 .hero-card .hc-label { color: var(--accent); font-weight: bold; font-size: .9rem; }
 .hero-card .hc-title { font-weight: bold; font-size: 1.15rem; line-height: 1.7; margin: 4px 0; }
 .hero-card .hc-sub { color: var(--muted); font-size: .9rem; line-height: 1.6; }
-.hero-card .glass-btn { margin-top: 10px; }
+.hero-card .flat-btn { margin-top: 10px; }
 .playlist-row {
   display: flex; align-items: center; gap: 10px;
   background: var(--surface); border: 1px solid var(--border);
@@ -222,53 +372,71 @@ body {
 }
 .new-playlist { display: flex; gap: 8px; margin: 8px 0 4px; }
 .new-playlist input {
-  flex: 1; padding: 9px 12px; border-radius: 10px; font-family: inherit;
+  flex: 1; min-width: 0; /* v1.1: بدونها عرض الإدخال الداخلي (size=20) يدفع زر «إنشاء» خارج الشاشة في RTL */
+  padding: 9px 12px; border-radius: 10px; font-family: inherit;
   border: 1px solid var(--border); background: var(--surface); color: var(--ink);
 }
+.new-playlist .flat-btn { flex: none; }
 
 /* ===== المشغّل (شاشة ثابتة) ===== */
 #view-player.active {
   display: flex; flex-direction: column;
-  height: calc(100dvh - 150px);
-  min-height: 420px;
+  flex: 1; min-height: 0; height: auto;
+  padding-bottom: 96px; /* ينتهي العرض فوق شريط التنقل الثابت (~78px) */
 }
 #view-player .back-btn { flex: none; align-self: flex-start; }
 .back-btn {
   background: none; border: none; color: var(--accent); font-size: 1rem;
   font-family: inherit; cursor: pointer; padding: 4px 10px 10px;
 }
-.back-btn.glass-btn { color: var(--glass-text); padding: 6px 14px; margin-bottom: 8px; }
 .player-card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 18px; padding: 12px 12px 14px; box-shadow: 0 2px 10px var(--shadow);
-  display: flex; flex-direction: column; flex: 1; min-height: 0;
+  border-radius: 18px; padding: 12px 12px 14px;
+  display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; /* يحبس أي فيض داخل البطاقة */
 }
-.player-moon {
-  width: 54px; height: 54px; margin: 0 auto 2px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 35%, #FFFFFF 0%, #F2F4FF 45%, #C9D2F2 75%, #AEB6D6 100%);
-  box-shadow: 0 0 24px 6px rgba(242, 244, 255, .3);
-  display: none;
-}
-[data-theme="layl"] .player-moon { display: block; }
-.player-medallion {
-  width: 46px; height: 46px; margin: 0 auto 2px; border-radius: 50%;
+/* زخرفة الهلال في وسط الشريط العلوي (v1.2): SVG مضمّن واحد يظهر في
+   الثيمات الثلاثة بلون التمييز — بدل القمر (دائرة بيضاء فارغة في الليل)
+   والمدالية ❧ (حرف غير موجود في الخط فيظهر رمزاً غريباً في المخطوطة). */
+.player-ornament {
+  width: 40px; height: 40px; margin: 0; border-radius: 50%;
   border: 2px solid var(--accent); color: var(--accent);
-  display: none; align-items: center; justify-content: center; font-size: 1.3rem;
+  display: flex; align-items: center; justify-content: center; flex: none;
 }
-[data-theme="makhtuta"] .player-medallion { display: flex; }
+.player-ornament svg { width: 22px; height: 22px; display: block; }
+
+/* ===== الشريط العلوي: الرموز السبعة على جانبي العنوان (v1.1) =====
+   رموز صغيرة فقط — بلا خلفية زر وبلا إطار — بلون التمييز (ذهبي/فضي) لكل ثيم.
+   المجموعة اليمنى (4): المفضلة، تكرار البيت، صورة البيت، القائمة.
+   المجموعة اليسرى (3): تنزيل، إضافة لقائمة، ضبط التوقيتات.
+   زخرفة الهلال في الوسط بين المجموعتين. */
+.player-topbar { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex: none; }
+.player-topbar .player-ornament { margin: 0; flex: none; }
+.top-icons { display: flex; gap: 2px; align-items: center; flex: none; }
+.top-ico {
+  background: none; border: none; color: var(--accent);
+  font-size: 1.15rem; line-height: 1; font-family: inherit;
+  min-width: 32px; min-height: 32px; padding: 6px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; -webkit-tap-highlight-color: transparent;
+}
+.top-ico:active { filter: brightness(1.25); }
+.top-ico.on { filter: brightness(1.3) drop-shadow(0 0 6px currentColor); }
+.top-ico.fav-on { color: #E5484D; }
+/* فقاعة تلميح الضغط المطوّل */
+.ico-tip {
+  position: fixed; z-index: 300; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px;
+  font-size: .8rem; line-height: 1.5; pointer-events: none; white-space: nowrap;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+.ico-tip.hidden { display: none; }
 .player-title { font-size: var(--title-size); font-weight: bold; line-height: 1.6; text-align: center; }
 .player-sub { text-align: center; color: var(--accent); font-size: 1rem; line-height: 1.5; }
 .player-meta { text-align: center; color: var(--muted); font-size: .85rem; margin: 4px 0 8px; }
-.player-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 4px 0 2px; flex: none; }
-.ctrl-btn {
-  width: 46px; height: 46px; border-radius: 50%; font-size: 1.15rem;
-  display: flex; align-items: center; justify-content: center; padding: 0;
-}
+.player-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 2px; flex: none; }
 .seek-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; flex: none; }
 .seek-row input[type="range"] { flex: 1; accent-color: var(--accent); }
 .seek-row .time { font-size: .85rem; color: var(--muted); min-width: 42px; text-align: center; }
-.player-actions { display: flex; gap: 8px; justify-content: center; margin: 6px 0 0; flex: none; flex-wrap: wrap; }
-.player-actions .glass-btn { padding: 7px 14px; font-size: .92rem; }
 .audio-note {
   background: var(--accent-soft); border: 1px dashed var(--accent);
   border-radius: 10px; padding: 8px 12px; font-size: .88rem; line-height: 1.7;
@@ -297,30 +465,34 @@ body {
 .queue-row .q-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .queue-row .q-dur { color: var(--muted); font-size: .82rem; }
 
-/* الإطار + الرموز الجانبية */
+/* الإطار — بعرض البطاقة كاملاً بعد نقل الأيقونات الجانبية إلى الأعلى (v1.1) */
 .verses-wrap {
   position: relative; flex: 1; min-height: 0;
-  display: flex; gap: 6px; margin-top: 8px;
+  margin-top: 8px; overflow: hidden; /* v1.2: يقصّ فيض الإطار داخل البطاقة */
 }
-.side-icons {
-  flex: none; display: flex; flex-direction: column; gap: 8px; justify-content: center;
-  width: 40px;
-}
-.side-ico {
-  width: 38px; height: 38px; border-radius: 12px; font-size: 1.05rem;
-  display: flex; align-items: center; justify-content: center; padding: 0;
-}
-.side-ico.on { filter: brightness(1.15); box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 0 2px var(--accent), 0 4px 10px var(--shadow); }
-.side-ico.fav-on { color: #E5484D; }
 .verses-frame {
-  flex: 1; min-width: 0; min-height: 34dvh;
+  height: 100%; min-width: 0; min-height: 0; /* v1.2: min-height:80px كان
+  يفيض عن الحاوية عند ازدحام البطاقة فيرسم الإطار فوق التبويبات */
   border: 1px solid var(--border); border-radius: 14px;
   background: var(--surface2);
   overflow-y: auto; overflow-x: hidden;
   padding: 10px 12px;
   scroll-behavior: smooth;
 }
-@media (max-height: 700px) { .verses-frame { min-height: 32dvh; } }
+@media (max-height: 700px) {
+  /* v1.2: زخرفة الهلال لا تُخفى بعد اليوم — إخفاؤها كان يترك فراغاً في
+     وسط الشريط العلوي على الهواتف القصيرة، وهو نفس عيب «الغائبة» في v1.1 */
+  .play-btn.big { width: 60px; height: 60px; font-size: 1.5rem; }
+  .player-card { padding: 10px 12px 12px; }
+  .player-controls { gap: 10px; }
+  .player-meta { margin: 2px 0 4px; line-height: 1.4; }
+  .timing-badge { line-height: 1.3; }
+  .seek-row .time { line-height: 1.2; }
+  #player-tabs.player-tabs-row { margin-top: 6px; }
+  #player-tabs .mini-tab { padding: 5px 11px; font-size: .88rem; }
+  #player-tabs .player-hint { font-size: .74rem; }
+  .player-hint { margin-top: 6px; line-height: 1.4; }
+}
 .verse {
   padding: 10px 8px; margin-bottom: 6px; border-radius: 10px;
   border-inline-start: 3px solid transparent;
@@ -340,38 +512,29 @@ body {
   font-weight: normal;
 }
 
-/* ستارة الشرح فوق الإطار (كاملة الإطار في كل الثيمات) */
-.expl-curtain {
-  position: absolute; inset: 0; z-index: 10;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-  display: flex; flex-direction: column; overflow: hidden;
-  box-shadow: 0 8px 24px var(--shadow);
+/* الشرح داخل الإطار (قرار أبو زيزو 2026-12-18 20:31 EET): الإطار الكبير
+   يستوعب الشرح — بلا ستارة بملء الشاشة. محتوى الإطار يتبدل بين الأبيات
+   والشرح؛ نص البيت بحاشية كافية حتى لا تقصّ Gulzar قمم حروف السطر الأول. */
+.frame-expl { padding: 4px 2px 8px; }
+.frame-expl .fexpl-head {
+  text-align: center; font-weight: bold; color: var(--accent); font-size: .9rem;
+  padding: 2px 0 8px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
 }
-.expl-curtain.hidden { display: none; }
-.expl-curtain .curtain-head {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 8px 12px; border-bottom: 1px solid var(--border);
-  font-weight: bold; color: var(--accent); flex: none;
-}
-.expl-curtain .curtain-close {
-  background: none; border: none; font-size: 1.05rem; cursor: pointer; color: var(--muted);
-  font-family: inherit; padding: 2px 8px;
-}
-.expl-curtain .curtain-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; }
-.expl-curtain .curtain-verse { font-size: var(--verse-size); line-height: 2; font-weight: bold; text-align: center; }
-.expl-curtain .curtain-expl { font-size: 1rem; line-height: 1.9; margin-top: 8px; }
-.expl-curtain .curtain-type {
+.frame-expl .fexpl-text { font-size: 1rem; line-height: 1.9; margin-top: 10px; }
+.frame-expl .fexpl-type {
   display: inline-block; font-size: .78rem; color: var(--accent);
   background: var(--accent-soft); border-radius: 12px; padding: 1px 9px; margin-top: 8px;
 }
-.expl-curtain .curtain-nav {
-  flex: none; display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--border);
-}
-.expl-curtain .curtain-nav .glass-btn { flex: 1; padding: 8px 10px; }
+.frame-expl .fexpl-nav { display: flex; gap: 8px; margin-top: 14px; }
+.frame-expl .fexpl-nav .flat-btn { flex: 1; padding: 5px 8px; font-size: .85rem; }
 
-/* تبويبا النص/الشرح أسفل المشغّل */
-.player-tabs { display: flex; gap: 8px; margin-top: 10px; flex: none; }
-.player-tabs .glass-btn { flex: 1; padding: 10px; }
+/* تبويبا النص/الشرح خارج الإطار: صغيران على جانبي سطر التلميح أسفل الإطار
+   (ملاحظة أبو زيزو 2026-12-18: «خارج الاطار… على جانبي السطر الذي اسفل
+   الاطار») — النص يميناً والشرح يساراً كما في مرجع الليل، والتلميح بينهما. */
+#player-tabs.player-tabs-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex: none; }
+#player-tabs .mini-tab { flex: none; padding: 6px 14px; line-height: 1.3; border-radius: 999px; font-size: .92rem; background: var(--surface); }
+#player-tabs .mini-tab.on { background: var(--accent); color: var(--btn-text); }
+#player-tabs .player-hint { flex: 1; min-width: 0; margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.45; text-align: center; }
 .player-hint { color: var(--muted); font-size: .83rem; line-height: 1.6; text-align: center; margin: 8px 0 0; flex: none; }
 
 .expl-item {
@@ -401,7 +564,7 @@ body {
   display: inline-block; padding: 10px 22px; border-radius: 22px; border: none;
   background: var(--accent); color: var(--btn-text); font-family: inherit;
   font-size: 1rem; cursor: pointer; margin: 6px 0 12px;
-  box-shadow: inset 0 1px 0 var(--glass-hi), 0 3px 8px var(--shadow);
+  /* v1.3: قرص مصمت مسطح بلا لمعة ولا ظل */
 }
 .d-verse {
   padding: 12px 14px; margin-bottom: 8px; border-radius: 12px;
@@ -447,7 +610,7 @@ body {
 }
 .theme-card.on { border-color: var(--accent); }
 .theme-card .swatches { display: flex; flex: none; }
-.theme-card .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--surface); margin-inline-start: -6px; }
+.theme-card .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--sw-ring, var(--surface)); margin-inline-start: -6px; }
 .theme-card .sw:first-child { margin-inline-start: 0; }
 .theme-card .t-name { font-weight: bold; }
 .theme-card .t-desc { color: var(--muted); font-size: .85rem; }
@@ -463,20 +626,34 @@ body {
 .support-name { font-weight: bold; font-size: 1.15rem; }
 .support-desc { color: var(--muted); font-size: .9rem; line-height: 1.6; }
 
+/* ===== شارة حالة التوقيتات + شريط المعايرة ===== */
+.timing-badge { text-align: center; color: var(--muted); font-size: .8rem; margin: 2px 0 0; flex: none; }
+.calib-bar {
+  flex: none; margin-top: 8px; border: 1px dashed var(--accent); border-radius: 12px;
+  background: var(--accent-soft); padding: 8px 10px; font-size: .9rem; line-height: 1.8;
+}
+.calib-bar .calib-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.calib-bar .calib-hint { color: var(--muted); font-size: .85rem; }
+.fexpl-timing {
+  display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap;
+  padding: 10px 0 2px; color: var(--muted); font-size: .9rem;
+}
+
 /* ===== شريط التنقل ===== */
 .bottom-nav {
   position: fixed; bottom: 0; right: 0; left: 0; z-index: 50;
   display: flex; gap: 6px;
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  background: var(--surface); /* v1.1: خلفية صلبة — color-mix لا يفهمه WebView قديم فيسقط الخلفية ويظهر المحتوى من خلال الشريط */
   border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 8px var(--shadow);
 }
 .nav-btn {
   flex: 1; font-family: inherit; cursor: pointer;
-  font-size: 1.05rem; padding: 6px 0 4px;
+  font-size: 1.05rem; padding: 6px 0 4px; line-height: 1.15; /* v1.1: ارتفاع ثابت — Gulzar بـ line-height:normal يجعل الزر 93px فيكبر الشريط إلى 106px */
   display: flex; flex-direction: column; align-items: center; gap: 2px;
 }
-.nav-btn span { font-size: .8rem; }
+.nav-btn span { font-size: .8rem; line-height: 1.15; }
 .nav-btn.active { color: var(--accent); font-weight: bold; }
 
 /* ===== نافذة منبثقة ===== */
@@ -498,4 +675,288 @@ body {
 .modal-card .expl-verse { font-size: 1.15rem; line-height: 2; font-weight: bold; }
 .modal-card .expl-text { font-size: 1rem; line-height: 1.9; margin-top: 8px; }
 
+/* v1.2: معاينة صورة البيت — حفظ أساسي، مشاركة ثانوية */
+.verse-img-card { text-align: center; }
+.vim-title { font-weight: bold; font-size: 1.1rem; margin-bottom: 10px; color: var(--ink); }
+#vim-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+.vim-actions { display: flex; gap: 8px; margin-top: 12px; }
+.vim-actions .flat-btn { flex: 1; }
+/* v1.2: تنبيه عام فوق كل الشاشات (تأكيد الخروج) */
+.app-toast {
+  position: fixed; bottom: calc(92px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  z-index: 400; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 20px; padding: 8px 18px;
+  font-size: .92rem; box-shadow: 0 4px 16px var(--shadow); white-space: nowrap;
+}
+.app-toast.hidden { display: none; }
+/* v1.2: زر إعادة المحاولة داخل تحذير الصوت */
+.audio-note .mini-btn { margin-inline-start: 6px; padding: 3px 10px; font-size: .85rem; }
+
 .empty { text-align: center; color: var(--muted); padding: 24px 0; }
+
+/* =====================================================================
+   v1.3 — الأشكال التخيلية الأولية حرفياً + أزرار مسطحة بلون الثيم
+   قاعدة أبو زيزو: لا أزرار بارزة (زجاجية 3D) إطلاقاً إلا الثلاثة السفلية
+   في شريط التنقل وداخل الإعدادات. كل أدوات الرئيسية والمشغّل رموز
+   مسطحة بلون الثيم نفسه، كما في الصور المرجعية الست.
+   ===================================================================== */
+
+/* ----- زر مسطح (الرئيسية/المشغّل/الشرح/التبويبات/النوافذ) ----- */
+.flat-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 10px 18px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+.flat-btn:active { filter: brightness(1.2); }
+.flat-btn.on { background: var(--accent); color: var(--btn-text); }
+.flat-btn:disabled { opacity: .55; cursor: default; }
+
+/* ----- رمز تحكم مسطح (السابق/الإيقاف/التالي في المشغّل) ----- */
+.flat-ctrl {
+  background: none; border: none; color: var(--accent);
+  font-size: 1.3rem; line-height: 1; font-family: inherit;
+  width: 46px; height: 46px; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; -webkit-tap-highlight-color: transparent;
+}
+.flat-ctrl:active { filter: brightness(1.25); }
+/* عصري: دوائر رفيعة مفرّغة برموز سوداء — كما في نموذج المشغّل */
+[data-theme="asri"] .flat-ctrl {
+  border: 1.5px solid var(--ink); color: var(--ink);
+  width: 44px; height: 44px; font-size: 1.05rem;
+}
+
+/* ----- حارس: أي زر زجاجي بقي داخل الرئيسية/المشغّل/الديوان يُسطَّح قسراً -----
+   الزجاجي مسموح فقط في شريط التنقل السفلي وداخل الإعدادات. */
+#view-home .glass-btn, #view-player .glass-btn, #view-diwan .glass-btn,
+#view-diwan-poem .glass-btn, .verse-img-card .glass-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  box-shadow: none;
+}
+#view-home .glass-btn.on, #view-player .glass-btn.on, #view-diwan .glass-btn.on,
+#view-diwan-poem .glass-btn.on, .verse-img-card .glass-btn.on {
+  background: var(--accent); color: var(--btn-text);
+}
+
+/* ----- منصة زر التشغيل الكبير (قلب المشغّل في الأشكال التخيلية) ----- */
+.play-stage {
+  flex: none; width: 128px; height: 128px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+/* المخطوطة: حلقة ذهبية زخرفية مزدوجة حول قرص الإيقاف الذهبي */
+[data-theme="makhtuta"] .play-stage {
+  border: 2px solid var(--accent);
+  outline: 1px solid var(--border); outline-offset: 4px;
+}
+[data-theme="makhtuta"] .play-stage::before {
+  content: ""; position: absolute; inset: 9px; border-radius: 50%;
+  border: 1px solid var(--border); pointer-events: none;
+}
+/* الليل: قمر متوهّج كبير (نفس تقنية قمر شاشة البداية) خلف قرص الإيقاف الأبيض */
+[data-theme="layl"] .play-stage {
+  background:
+    radial-gradient(circle at 68% 62%, rgba(10,15,56,0) 0 34%, rgba(10,15,56,.5) 62%, rgba(6,10,42,.9) 100%),
+    radial-gradient(circle at 32% 30%, #FFFFFF 0%, #E4E9FF 34%, #A9B6EE 62%, #46539F 100%);
+  box-shadow: 0 0 0 1px rgba(230,238,255,.55), 0 0 40px rgba(195,210,255,.45), inset -14px -8px 32px rgba(10,15,56,.55);
+}
+[data-theme="layl"] .play-stage::before {
+  content: ""; position: absolute; inset: 13% 10% 9% 27%; border-radius: 50%;
+  border-inline-end: 7px solid rgba(255,255,255,.95); transform: rotate(-24deg);
+  filter: drop-shadow(0 0 7px rgba(255,255,255,.8)); pointer-events: none;
+}
+/* عصري: بلا حلقة ولا قمر — قرص التراكوتا وحده هو العنصر البصري */
+
+/* ----- الترويسة كما في الأشكال التخيلية ----- */
+.header-rule { height: 0; width: 62%; margin: 8px auto 2px; border-top: 1px solid var(--border); position: relative; }
+.header-rule::after {
+  content: "✦"; position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  background: var(--surface); padding: 0 10px; color: var(--accent);
+  font-size: .9rem; line-height: 1;
+}
+[data-theme="makhtuta"] .app-header h1 { font-family: "Gulzar", "Aref Ruqaa", serif; font-size: 2.1rem; }
+[data-theme="layl"] .app-header {
+  background:
+    radial-gradient(1.4px 1.4px at 18% 24%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 82% 18%, rgba(255,233,176,.9) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 68% 62%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 32% 70%, rgba(207,216,255,.8) 50%, transparent 51%),
+    linear-gradient(180deg, #10163F, #0B1035);
+  border-bottom-color: #3A4488;
+}
+[data-theme="layl"] .app-header h1 { color: #F2F4FF; }
+[data-theme="layl"] .app-header .tagline { color: #AEB6D6; }
+[data-theme="layl"] .header-rule::after { background: #0B1035; }
+[data-theme="asri"] .app-header h1 { font-family: "Cairo", "Noto Naskh Arabic", sans-serif; font-weight: 800; font-size: 2.1rem; color: #1E1B16; }
+[data-theme="asri"] .app-header .tagline { color: #C96F3B; }
+
+/* ----- الرئيسية كما في الأشكال التخيلية ----- */
+/* المخطوطة: إطار ذهبي مزخرف مزدوج حول الصفحة كلها */
+[data-theme="makhtuta"] #view-home {
+  border: 2px solid var(--accent);
+  outline: 1px solid var(--border); outline-offset: 4px;
+  border-radius: 6px; background: var(--surface);
+  margin-top: 10px; margin-bottom: 10px;
+}
+[data-theme="makhtuta"] .group-title { border-bottom: 2px solid var(--accent); }
+[data-theme="makhtuta"] .group-title h3 { font-family: "Gulzar", "Aref Ruqaa", serif; font-size: 1.3rem; }
+[data-theme="makhtuta"] .rec-row { border-color: #D8C9A8; }
+/* الليل: سماء مرصّعة بالنجوم، صفوف نيلي شفافة بحدود فضية، زر تشغيل حلقة فضية */
+[data-theme="layl"] #view-home {
+  background:
+    radial-gradient(1.3px 1.3px at 12% 8%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 88% 14%, rgba(255,233,176,.9) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 76% 34%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 22% 48%, rgba(207,216,255,.8) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 92% 66%, rgba(255,255,255,.7) 50%, transparent 51%),
+    var(--bg);
+}
+[data-theme="layl"] .rec-row { background: rgba(16, 22, 63, .72); border-color: #3A4488; }
+[data-theme="layl"] .rec-row .play-btn { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+/* عصري: عناوين عريضة سوداء، عدّادات تراكوتا باهتة */
+[data-theme="asri"] .rec-row .rec-title { font-family: "Cairo", "Noto Naskh Arabic", sans-serif; font-weight: 800; }
+[data-theme="asri"] .group-title h3 { font-family: "Cairo", "Noto Naskh Arabic", sans-serif; font-weight: 800; }
+[data-theme="asri"] .group-title .count { background: #F3E2D3; color: #C96F3B; }
+
+/* ----- إطار النص في المشغّل كما في الأشكال التخيلية ----- */
+[data-theme="makhtuta"] .verses-frame {
+  border: 2px solid var(--accent);
+  outline: 1px solid var(--border); outline-offset: 3px;
+  background: var(--surface);
+}
+[data-theme="layl"] .verses-frame { background: rgba(21, 27, 77, .55); border-color: #3A4488; }
+[data-theme="asri"] .verse { font-weight: bold; }
+
+/* ----- شريط التقدم: مقبض دائري بلون الثيم (كما في النماذج) ----- */
+.seek-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--surface);
+}
+.seek-row input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--surface);
+}
+
+/* ----- شاشات قصيرة: صغّر منصة التشغيل مع قرص الإيقاف (v1.3) -----
+   القاعدة هنا في نهاية الملف حتى لا يلغيها تعريف .play-stage الأساسي
+   (قواعد متأخرة بنفس التخصيص تتغلب على الـ media query الأقدم).
+   + قلّص حشوة الإطار والأبيات قليلاً حتى يظهر البيت الأول كاملاً
+   (عند 640px كان الشطر الثاني يُقصّ عند حافة الإطار ببضعة بكسلات). */
+@media (max-height: 700px) {
+  .play-stage { width: 96px; height: 96px; }
+  .verses-frame { padding: 6px 12px; }
+  .verse { padding: 6px 8px; }
+}
+
+/* =====================================================================
+   v1.4 — تصغير المشغّل + إطار أبيات مزخرف + صف تحكم كما في المرجع
+   (ملاحظات أبو زيزو 2026-12-18 بدوائر حمراء على لقطات v1.3)
+   - قرص القمر/التشغيل أصغر وصف التحكم أضيق → مساحة أكبر لإطار الأبيات
+   - إطار مزخرف: حدّ مزدوج في الثيمات الثلاث + فاصل ✦ بين كل بيتين
+     (شرطة تراكوتا في عصري)؛ وتبويبا النص/الشرح خارج الإطار صغيرين على
+     جانبي سطر التلميح (مراجعة 2026-12-18 — كانا داخل الإطار في v1.4)
+   - الصف الرئيسي: السابق | قرص | التالي فقط؛ التكرار/القائمة/الخلط/
+     الإيقاف رموز صغيرة مسطحة في صف ثانوي (لا مربع برتقالي كبير)
+   - الشريط العلوي: 5 أيقونات أصغر + مسافة واضحة تحته فلا يغطي العنوان
+   - أيقونات التشغيل SVG (انظر app.js) — لا حروف ⏸/⏹ ترسم إيموجي
+   ===================================================================== */
+
+/* ----- الشريط العلوي: صف مستقل أصغر، بمسافة كافية تحت العنوان ----- */
+.player-topbar { margin-bottom: 10px; }
+.top-ico { min-width: 28px; min-height: 28px; padding: 4px; font-size: 1rem; }
+.player-ornament { width: 32px; height: 32px; }
+.player-ornament svg { width: 18px; height: 18px; }
+
+/* ----- العنوان: صندوق سطر أطول فلا تقصّ Gulzar قمم حروفه، ولا ينكمش ----- */
+.player-title { line-height: 1.9; padding-top: 2px; flex: none; }
+.player-meta { margin: 1px 0 2px; line-height: 1.4; }
+.timing-badge { margin: 0; line-height: 1.3; }
+/* v1.4: خط Gulzar بـ line-height:normal ينفخ سطري المؤقت والتوقيتات
+   (~34px للسطر الواحد) وزر الرجوع (~57px) — سطور مضغوطة توفر ~60px
+   لإطار الأبيات دون قصّ الحروف (لا overflow:hidden على هذه العناصر). */
+.seek-row { margin: 4px 0 0; }
+.seek-row .time { line-height: 1.2; }
+#view-player .back-btn { line-height: 1.2; padding: 2px 10px 6px; }
+#view-player.active { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+.player-card { padding: 10px 12px 12px; }
+
+/* ----- منصة التشغيل المصغّرة: 76px بدل 128px (64px على الشاشات القصيرة) ----- */
+.play-stage { width: 76px; height: 76px; }
+.play-btn.big { width: 48px; height: 48px; font-size: 1.4rem; }
+.play-btn { display: inline-flex; align-items: center; justify-content: center; }
+.play-btn svg { width: 58%; height: 58%; display: block; }
+.player-controls { gap: 18px; margin: 2px 0; }
+.flat-ctrl svg { width: 20px; height: 20px; display: block; }
+
+/* ----- الصف الثانوي: تكرار/قائمة/خلط/إيقاف رموز صغيرة مسطحة ----- */
+.ctrl-secondary {
+  display: flex; align-items: center; justify-content: center;
+  gap: 20px; margin: 0 0 2px; flex: none;
+}
+.ctrl-secondary .flat-ctrl { width: 32px; height: 32px; font-size: 1.05rem; }
+.ctrl-secondary .flat-ctrl svg { width: 18px; height: 18px; }
+.ctrl-secondary .flat-ctrl.on { background: var(--accent-soft); }
+
+/* ----- إطار الأبيات المزخرف: حدّ مزدوج ظاهر في الثيمات الثلاث -----
+   الإطار منزاح 4px عن حواف الحاوية حتى يظهر الـ outline (كان يُقصّ
+   بـ overflow:hidden لأنه كان ملاصقاً للحافة). */
+.verses-frame { height: calc(100% - 8px); margin: 4px; padding: 10px 12px; }
+[data-theme="layl"] .verses-frame {
+  border: 2px solid #AEB6D6;
+  outline: 1px solid #3A4488; outline-offset: 3px;
+}
+[data-theme="asri"] .verses-frame {
+  border: 2px solid var(--accent);
+  outline: 1px solid #E8D9C8; outline-offset: 3px;
+}
+/* فاصل زخرفي بين كل بيتين داخل الإطار — ✦ ذهبي/فضي، شرطة في عصري */
+.verse-sep { text-align: center; padding: 2px 0 4px; line-height: 1; }
+.verse-sep span::before { content: "✦"; color: var(--accent); font-size: .75rem; }
+[data-theme="asri"] .verse-sep span::before {
+  content: ""; display: inline-block; width: 26px; height: 3px;
+  border-radius: 2px; background: var(--accent); vertical-align: middle;
+}
+
+/* ----- تبويبا النص/الشرح خارج الإطار (مراجعة 2026-12-18: طلب أبو زيزو
+   إخراجهما وتصغيرهما على جانبي سطر التلميح) — قواعدهما في قسم التبويبات
+   أعلاه. وهنا تسمية «النص» المزخرفة أعلى حدّ الإطار (المخطوطة فقط، كما
+   في صورتها المرجعية: خرطوشة ذهبية تقطع الحد العلوي للإطار). ----- */
+[data-theme="makhtuta"] .verses-wrap { padding-top: 14px; }
+[data-theme="makhtuta"] .frame-label {
+  position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+  z-index: 6; background: var(--surface);
+  border: 1px solid var(--accent); border-radius: 14px;
+  padding: 1px 16px 2px; white-space: nowrap;
+  font-family: "Gulzar", "Aref Ruqaa", serif; font-size: 1.05rem; line-height: 1.4;
+  color: var(--accent);
+}
+[data-theme="makhtuta"] .frame-label .fl { font-size: .68rem; padding: 0 2px; }
+
+/* ----- شاشات قصيرة: المنصة 64px والقرص 42px ----- */
+@media (max-height: 700px) {
+  .play-stage { width: 64px; height: 64px; }
+  .play-btn.big { width: 42px; height: 42px; }
+  .verses-frame { padding: 6px 12px; }
+  .player-topbar { margin-bottom: 10px; }
+  /* v1.4: في عرض الشرح على الشاشات القصيرة كان البيت نفسه يُقصّ من
+     الطرف (الترويسة + البيت بخط Gulzar أطول من الإطار المرئي ~136px) —
+     اضغط الترويسة والبيت ونص الشرح حتى يظهر البيت كاملاً دون تمرير. */
+  .frame-expl { padding: 2px 2px 6px; }
+  .frame-expl .fexpl-head { font-size: .82rem; padding: 0 0 5px; margin-bottom: 6px; }
+  .frame-expl .fexpl-text { font-size: .92rem; line-height: 1.7; margin-top: 6px; }
+}
+
+/* ----- الأبيات: حشوة وسطور أضيق قليلاً فتدخل أبيات أكثر في الإطار ----- */
+.verse { padding: 7px 8px; line-height: 1.85; }
+.verse .v-num { font-size: .7rem; line-height: 1.2; }
