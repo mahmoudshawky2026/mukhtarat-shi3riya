@@ -1906,7 +1906,6 @@ async function init() {
     if (state.currentRec) { computeBoundaries(); renderPlayer(); }
     toast('مُسحت التوقيتات المضبوطة يدوياً');
   });
-  $('#guide-btn').addEventListener('click', () => { $('#guide-note').hidden = false; });
   $('#modal-close').addEventListener('click', () => $('#expl-modal').classList.add('hidden'));
   $('#expl-modal').addEventListener('click', e => {
     if (e.target.id === 'expl-modal') $('#expl-modal').classList.add('hidden');
