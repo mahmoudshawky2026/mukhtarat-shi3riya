@@ -1,7 +1,7 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
-  "apkUrl": "https://github.com/mahmoudshawky2026/mukhtarat-shi3riya/releases/download/v1.8/mukhtarat-1.8-release.apk",
-  "notes": "جديد 1.8: تصحيح شروح ديوان المتنبي بيتاً بيتاً (620 بيتاً مصححاً) + شروح المعلقات والقصائد المتنوعة أثناء الاستماع + إصلاح زر «تنزيل دليل الاستخدام» داخل التطبيق.",
+  "versionCode": 10,
+  "versionName": "1.9",
+  "apkUrl": "https://github.com/mahmoudshawky2026/mukhtarat-shi3riya/releases/download/v1.9/mukhtarat-1.9-release.apk",
+  "notes": "جديد 1.9: اكتمال شروح ديوان المتنبي بيتاً بيتاً (5,350 من 5,578 بيتاً — 95.9% بدلاً من 3,074 — مع ذكر مصدر كل شرح) + الشروح الجديدة تظهر أثناء الاستماع في المشغّل + تصحيح توقيتات الأبيات المسموعة وإزالة كل التداخلات بينها.",
   "mandatory": false
 }
