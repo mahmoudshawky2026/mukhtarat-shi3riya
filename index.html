@@ -158,13 +158,14 @@
         <a class="glass-btn link-btn" href="https://www.facebook.com/share/1A4uvrkynG/" target="_blank" rel="noopener">فيسبوك</a>
         <a class="glass-btn link-btn" href="https://t.me/Deewan_alarab" target="_blank" rel="noopener">تيليجرام</a>
       </div>
+      <div id="update-block"></div>
     </div>
 
     <div class="settings-block">
       <h3>حول التطبيق</h3>
       <p>«مختاراتي الشعرية» — قصائد عربية مسموعة بصوت بشري، مع نص القصيدة كاملاً أثناء الاستماع وشرح أبيات ديوان المتنبي بيتاً بيتاً.</p>
       <p>٦٤ تسجيلاً صوتياً: ١٠ معلقات، ٤٨ قصيدة للمتنبي، ٦ قصائد متنوعة — بإلقاء عبد المجيد مجذوب وآخرين. تُبثّ التسجيلات من الإنترنت، مع إمكانية تنزيلها للاستماع دون إنترنت، ولا تُضمَّن داخل التطبيق حتى يبقى خفيفاً.</p>
-      <p>الشروحات من الملف المدمج (مصدر الشرح المتصل: «الوساطة بين المتنبي وخصومه»)، والبيت الذي لا شرح له يظهر «الشرح قيد الإعداد».</p>
+      <p>الشروحات من الملفات المدمجة: شروح ديوان المتنبي بيتاً بيتاً (مصدر الشرح المتصل: «الوساطة بين المتنبي وخصومه») وشروح المعلقات والقصائد المتنوعة أثناء الاستماع، والبيت الذي لا شرح له يظهر «الشرح قيد الإعداد».</p>
       <p class="hint">ملاحظة: تظليل البيت المقروء أثناء الاستماع يتبع توقيتات الأبيات المسموعة الحقيقية من ملف التوقيتات. في ثيم «عصري» لا تظليل، لأن البيت يتحرك إلى منتصف الإطار تلقائياً.</p>
       <a id="guide-btn" class="glass-btn link-btn" href="https://mahmoudshawky2026.github.io/mukhtarat-shi3riya/mukhtarat-guide.pdf" target="_blank" rel="noopener">📖 تنزيل دليل الاستخدام</a>
     </div>
@@ -195,6 +196,13 @@
       <button id="vim-save" class="flat-btn">💾 حفظ الصورة</button>
       <button id="vim-share" class="flat-btn">↗ مشاركة</button>
     </div>
+  </div>
+</div>
+
+<!-- v1.8: نافذة تنبيه التحديث (محتواها ديناميكي من showUpdateAlert) -->
+<div id="update-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div id="update-modal-body"></div>
   </div>
 </div>
 

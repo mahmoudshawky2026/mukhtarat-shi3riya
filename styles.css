@@ -663,6 +663,9 @@ body.player-open #player-body { flex: 1; min-height: 0; display: flex; flex-dire
   background: rgba(0, 0, 0, .55);
 }
 .modal.hidden { display: none; }
+/* v1.8: نافذة تنبيه التحديث فوق شاشة البداية أيضاً (z-index الشاشة 200) */
+#update-modal { z-index: 250; }
+#update-modal .modal-card a.flat-btn { display: block; text-align: center; text-decoration: none; }
 .modal-card {
   background: var(--surface); color: var(--ink); border-radius: 16px;
   border: 1px solid var(--border); max-width: 480px; width: 100%;

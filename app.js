@@ -42,6 +42,8 @@ const SITE_BASE = 'https://mahmoudshawky2026.github.io/mukhtarat-shi3riya/';
 
 const state = {
   catalog: null, poems: null, mutanabbi: null, mutanabbiLoaded: false,
+  miscSharh: null, miscSharhLoaded: false, // v1.8: شروح المعلقات والمتنوعات (data/muallaqat-misc.json)
+  ignoredUpdate: null, // v1.8: كود آخر نسخة تجاهلها المستخدم في تنبيه التحديث (null = لا شيء)
   theme: 'makhtuta', font: 'amiri', fontSize: 'medium', speed: '1', sleepMin: 0,
   account: { name: 'Abo Zezo', photo: '' },
   favorites: new Set(), playlists: [], resume: null,
@@ -94,9 +96,12 @@ function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 /* نص الشرح كـ HTML آمن: «=» فاصل بين شطري بيت مقتبس داخل الشرح — يصبح
-   سطراً جديداً فيعرض الشطران على سطرين منفصلين (v1.1). */
+   سطراً جديداً فيعرض الشطران على سطرين منفصلين (v1.1).
+   v1.9: أسطر النص (ومنها سطر ذيل «المصدر:» في الشروح الكاملة) تتحول
+   إلى <br> — فالسطر الجديد في HTML ينهار بدونه، والذيل كان يلتصق بآخر
+   فقرة الشرح. «\n\n» تصبح سطراً فارغاً كما أرادها النص. */
 function explHtml(s) {
-  return esc(s).replace(/=/g, '<br>');
+  return esc(s).replace(/=/g, '<br>').replace(/\n/g, '<br>');
 }
 async function loadJSON(path) {
   const r = await fetch(path);
@@ -131,6 +136,12 @@ window.__mukhtaratBack = function () {
   try {
     const splash = document.getElementById('splash');
     if (splash && !splash.classList.contains('gone')) { splash.classList.add('gone'); return 'handled'; }
+    // v1.8: نافذة تنبيه التحديث فوق كل شيء؛ الإلزامي لا يُغلق بزر الرجوع
+    const upd = document.getElementById('update-modal');
+    if (upd && !upd.classList.contains('hidden')) {
+      if (!updateSheetLocked) closeUpdateAlert();
+      return 'handled';
+    }
     const vim = document.getElementById('verse-img-modal');
     if (vim && !vim.classList.contains('hidden')) { vim.classList.add('hidden'); return 'handled'; }
     const modal = document.getElementById('expl-modal');
@@ -162,6 +173,7 @@ function loadPrefs() {
   state.sleepMin = Number(p.sleepMin) || 0;
   if (p.account) state.account = { name: p.account.name || 'Abo Zezo', photo: p.account.photo || '' };
   if (p.localFolder) state.localFolder = { enabled: !!p.localFolder.enabled, name: p.localFolder.name || '', files: {}, codes: [], treeUri: p.localFolder.treeUri || '', audioUri: '', invalid: !!p.localFolder.invalid };
+  state.ignoredUpdate = (typeof p.ignoredUpdate === 'number') ? p.ignoredUpdate : null; // v1.8
   state.favorites = new Set(lsGet(FAVS_KEY, []) || []);
   state.playlists = lsGet(PLAYLISTS_KEY, []) || [];
   state.resume = lsGet(RESUME_KEY, null);
@@ -170,6 +182,7 @@ function savePrefs() {
   lsSet(PREFS_KEY, {
     theme: state.theme, font: state.font, fontSize: state.fontSize,
     speed: state.speed, sleepMin: state.sleepMin, account: state.account,
+    ignoredUpdate: (typeof state.ignoredUpdate === 'number' ? state.ignoredUpdate : null), // v1.8
     localFolder: { enabled: state.localFolder.enabled, name: state.localFolder.name, treeUri: state.localFolder.treeUri, invalid: !!state.localFolder.invalid },
   });
   lsSet(FAVS_KEY, Array.from(state.favorites));
@@ -235,6 +248,9 @@ function showView(name) {
   // المشغّل شاشة ثابتة: اقفل تمرير الصفحة واجعل الإطار ينتهي فوق شريط التنقل
   document.body.classList.toggle('player-open', name === 'player');
   if (name !== 'player') pauseAudio();
+  // v1.8: بطاقة فحص التحديث قد تكون قديمة إن اكتمل الفحص التلقائي أثناء
+  // وجود المستخدم في شاشة أخرى — حدّثها عند كل دخول إلى الإعدادات.
+  if (name === 'settings') { const ub = $('#update-block'); if (ub) ub.innerHTML = updateBlockHtml(); }
   if (name === 'home') renderHomeSections(); // تحديث بطاقة الاستئناف والمفضلة والقوائم
   window.scrollTo(0, 0);
 }
@@ -365,12 +381,31 @@ async function ensureMutanabbi() {
     state.mutanabbiLoaded = true;
   } catch (e) { state.mutanabbiLoaded = false; }
 }
+/* v1.8: شروح المعلقات والمتنوعات — تُحمَّل عند فتح تسجيل من غير المتنبي،
+   بنفس شكل الاستهلاك (verse_id -> {type, text, source})؛ البيت المعلق
+   قيمته null فيظهر «الشرح قيد الإعداد» كما في المتنبي. */
+async function ensureMiscSharh() {
+  if (state.miscSharhLoaded) return;
+  try {
+    state.miscSharh = await loadJSON('data/muallaqat-misc.json');
+    state.miscSharhLoaded = true;
+  } catch (e) { state.miscSharhLoaded = false; }
+}
 function explFor(poemId, verseId) {
-  if (!state.mutanabbiLoaded || !state.mutanabbi) return null;
-  const p = state.mutanabbi.poems.find(x => x.poem_id === poemId);
-  if (!p) return null;
-  const v = p.verses.find(x => x.verse_id === verseId);
-  return v ? (v.expl || null) : null;
+  if (state.mutanabbiLoaded && state.mutanabbi) {
+    const p = state.mutanabbi.poems.find(x => x.poem_id === poemId);
+    if (p) {
+      const v = p.verses.find(x => x.verse_id === verseId);
+      if (v) return v.expl || null;
+    }
+  }
+  // المعلقات والمتنوعات: بحث بالـ verse_id وحده (المجموعتان منفصلتان
+  // عن أبيات المتنبي فلا تصادم) — يعيد null للبيت المعلق أو الغائب.
+  if (state.miscSharhLoaded && state.miscSharh && state.miscSharh.verses) {
+    const e = state.miscSharh.verses[String(verseId)];
+    if (e) return { type: e.type, text: e.text, source: e.source };
+  }
+  return null;
 }
 
 /* --- التظليل التقديري للبيت المقروء ---
@@ -851,6 +886,7 @@ async function openPlayer(code, seekTo) {
   state.audioRetried = false;
   state.pendingSeek = (seekTo != null) ? seekTo : null;
   if (rec.group === 'المتنبي') await ensureMutanabbi();
+  else await ensureMiscSharh(); // v1.8: المعلقات والمتنوعات لها شروحها
   audio.src = await resolveAudioSrc(rec);
   renderFolderDiag(); // مصدر التشغيل (محلي/بث) يظهر في تشخيص الإعدادات
   try { audio.load(); } catch (e) {}
@@ -1619,6 +1655,8 @@ function toggleDiwanVerse(el) {
 
 /* ================= الإعدادات ================= */
 function renderSettings() {
+  const ub = $('#update-block'); // v1.8: بطاقة فحص التحديث داخل «الدعم»
+  if (ub) ub.innerHTML = updateBlockHtml();
   $('#theme-list').innerHTML = Object.entries(THEMES).map(([key, t]) => `
     <button class="theme-card ${state.theme === key ? 'on' : ''}" data-theme="${key}">
       <span class="swatches">${t.colors.map(c => `<span class="sw" style="background:${c}"></span>`).join('')}</span>
@@ -1637,6 +1675,147 @@ function renderSettings() {
   const fb = $('#account-photo-fallback');
   if (state.account.photo) { img.src = state.account.photo; img.style.display = 'block'; if (fb) fb.style.display = 'none'; }
   else { img.src = 'founder.jpg'; if (fb) fb.style.display = 'none'; }
+}
+/* ================= فحص التحديث (v1.8 — منقول من «دواجني» v1.5–v1.7) =================
+   الزر داخل بطاقة «الدعم» في الإعدادات (updateBlockHtml)، وبجانبه رقم النسخة
+   المثبتة. version.json على GitHub Pages:
+   {versionCode, versionName, apkUrl, notes, mandatory} — وmandatory منطقي
+   يفترض false إن غاب. قبل v1.8 لم يكن في التطبيق أي كود لفحص التحديثات أصلاً.
+   - فحص تلقائي عند الإطلاق إن كان هناك إنترنت، وعند عودة الاتصال (online) —
+     مرة واحدة لكل تشغيل، دون إزعاج؛ الصامت لا يظهر شيئاً إن لم يوجد تحديث.
+   - إلزامي (mandatory: true): تنبيه بلا زر تجاهل ولا «لاحقاً»، ولا يُغلق
+     بالخلفية ولا بزر الرجوع، ويظهر مجدداً عند كل تشغيل حتى يُحدَّث التطبيق.
+   - اختياري: تنبيه فيه «تجاهل» / «لاحقاً»؛ تجاهل نسخة يُحفَظ في
+     state.ignoredUpdate (ضمن التفضيلات) فلا ينبّه لتلك النسخة مجدداً، لكن
+     نسخة أحدث تنبّه من جديد. الفحص اليدوي يعرض النتيجة دائماً حتى للنسخة
+     المُتجاهَلة.
+   - عند تعذّر الوصول (لا إنترنت، 404، JSON غير صالح) تكون النتيجة «تعذّر
+     الوصول إلى خادم التحديثات» — ولا يُقال أبداً «لا يوجد تحديث» عند فشل
+     الاتصال. حتى نشر version.json على GitHub Pages يظهر الفحص «تعذّر الوصول»
+     بصدق، وهذا متوقع.
+   - التنزيل رابط مباشر (anchor target=_blank) — نفس آلية زر «تنزيل دليل
+     الاستخدام»؛ لا يوجد في MukhtaratFolder نية ACTION_VIEW خارجية كما في
+     دواجني، والرابط هو apkUrl من version.json نفسه. */
+const APP_VERSION_CODE = 10;
+const APP_VERSION_NAME = '1.9';
+const UPDATE_URL = 'https://mahmoudshawky2026.github.io/mukhtarat-shi3riya/version.json';
+const UPDATE_TIMEOUT_MS = 8000;
+let updateState = { status: 'idle', remote: null }; // idle|checking|uptodate|available|unreachable
+let updateAutoChecked = false; // الفحص التلقائي مرة واحدة لكل تشغيل
+let updateSheetLocked = false; // نافذة التحديث الإلزامي لا تُغلق إلا بالتحديث
+function fetchWithTimeout(url, ms) {
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const t = setTimeout(() => { if (!done) { done = true; reject(new Error('timeout')); } }, ms);
+    fetch(url, { cache: 'no-store' }).then(r => {
+      if (!done) { done = true; clearTimeout(t); resolve(r); }
+    }, e => { if (!done) { done = true; clearTimeout(t); reject(e); } });
+  });
+}
+function parseUpdateInfo(j) {
+  if (!j || typeof j !== 'object') return null;
+  const vc = +j.versionCode;
+  if (!vc || vc <= 0 || isNaN(vc)) return null;
+  return {
+    versionCode: vc,
+    versionName: String(j.versionName || ('v' + vc)),
+    apkUrl: String(j.apkUrl || ''),
+    notes: String(j.notes || ''),
+    mandatory: j.mandatory === true // يفترض false إن غاب الحقل
+  };
+}
+function isUpdateIgnored(info) {
+  return !!info && typeof state.ignoredUpdate === 'number' && state.ignoredUpdate >= info.versionCode;
+}
+async function checkForUpdate(opts) {
+  opts = opts || {};
+  const manual = !!opts.manual;
+  updateState = { status: 'checking', remote: updateState.remote };
+  if (manual) renderSettings();
+  try {
+    const r = await fetchWithTimeout(UPDATE_URL, UPDATE_TIMEOUT_MS);
+    if (!r || !r.ok) throw new Error('http-' + (r && r.status));
+    const info = parseUpdateInfo(await r.json());
+    if (!info) throw new Error('bad-json');
+    updateState = { status: info.versionCode > APP_VERSION_CODE ? 'available' : 'uptodate', remote: info };
+  } catch (e) {
+    updateState = { status: 'unreachable', remote: null };
+  }
+  // أظهر النتيجة في بطاقة الدعم إن كانت الإعدادات مفتوحة (يدوياً أو تلقائياً)
+  const settingsOpen = (document.querySelector('.view.active') || {}).id === 'view-settings';
+  if (manual || settingsOpen) renderSettings();
+  maybeShowUpdateAlert(manual);
+  return updateState;
+}
+function maybeAutoCheckUpdate() {
+  if (updateAutoChecked) return;
+  let online = true;
+  try { online = navigator.onLine !== false; } catch (e) {}
+  if (!online) return; // دون إنترنت: ينتظر حدث online
+  updateAutoChecked = true;
+  checkForUpdate({ manual: false });
+}
+function maybeShowUpdateAlert(manual) {
+  if (updateState.status !== 'available' || !updateState.remote) return;
+  const info = updateState.remote;
+  if (!manual && !info.mandatory && isUpdateIgnored(info)) return; // متجاهَلة: لا تنبيه تلقائي
+  showUpdateAlert(info);
+}
+function showUpdateAlert(info) {
+  const mand = !!info.mandatory;
+  const notes = info.notes ? `<p style="margin:8px 0 0">${esc(info.notes)}</p>` : '';
+  const dl = info.apkUrl
+    ? `<div style="margin-top:14px"><a class="flat-btn" href="${esc(info.apkUrl)}" target="_blank" rel="noopener">⬇️ تنزيل التحديث</a></div>`
+    : `<p style="margin:8px 0 0">رابط التنزيل غير متوفر في ملف التحديث.</p>`;
+  const body = $('#update-modal-body');
+  if (!body) return;
+  body.innerHTML = `<h3>${mand ? '⬆️ تحديث إلزامي متوفر' : '⬆️ يتوفر تحديث جديد'}</h3>`
+    + `<p style="margin:8px 0 0">النسخة الجديدة: <b dir="ltr">${esc(info.versionName)}</b> — وأنت على النسخة <b dir="ltr">${APP_VERSION_NAME}</b>.</p>`
+    + notes
+    + (mand ? '<p style="margin:8px 0 0"><b>هذا التحديث إلزامي — لن يختفي التنبيه حتى تُحدِّث التطبيق.</b></p>' : '')
+    + dl
+    + (mand ? ''
+      : '<div style="margin-top:8px"><button class="flat-btn" data-action="ignore-update">تجاهل هذه النسخة</button></div>'
+      + '<div style="margin-top:8px"><button class="flat-btn" data-action="update-later">لاحقاً</button></div>');
+  $('#update-modal').classList.remove('hidden');
+  updateSheetLocked = mand; // الإلزامي فقط: يُقفل النافذة حتى التحديث
+}
+function closeUpdateAlert() {
+  const m = $('#update-modal');
+  if (m) m.classList.add('hidden');
+  updateSheetLocked = false;
+}
+function ignoreUpdateVersion() {
+  const info = updateState.remote;
+  if (info) { state.ignoredUpdate = info.versionCode; savePrefs(); }
+  closeUpdateAlert();
+  showAppToast('تم تجاهل هذه النسخة — سننبّهك عند صدور نسخة أحدث');
+}
+function updateBlockHtml() {
+  const s = updateState.status;
+  let line = '';
+  if (s === 'checking') line = '<p class="hint" style="margin:8px 0 0">جارٍ التحقق من وجود تحديث…</p>';
+  else if (s === 'uptodate') line = `<p class="hint" style="margin:8px 0 0">✓ لديك أحدث نسخة (${APP_VERSION_NAME})</p>`;
+  else if (s === 'available' && updateState.remote) {
+    const info = updateState.remote;
+    const ignored = !info.mandatory && isUpdateIgnored(info);
+    line = `<p style="margin:8px 0 0">يتوفر تحديث: <b dir="ltr">${esc(info.versionName)}</b>`
+      + (info.mandatory ? ' <b>إلزامي</b>' : '')
+      + (ignored ? ' <span class="hint">(تم تجاهلها)</span>' : '') + '</p>'
+      + (info.notes ? `<p class="hint" style="margin:4px 0 0">${esc(info.notes)}</p>` : '')
+      + (info.apkUrl ? `<div style="margin-top:10px"><a class="glass-btn link-btn" href="${esc(info.apkUrl)}" target="_blank" rel="noopener">⬇️ تنزيل التحديث</a></div>` : '')
+      + ((!info.mandatory && !ignored) ? '<div style="margin-top:8px"><button class="glass-btn" data-action="ignore-update">تجاهل هذه النسخة</button></div>' : '');
+  } else if (s === 'unreachable') line = '<p class="hint" style="margin:8px 0 0">تعذّر الوصول إلى خادم التحديثات — تحقق من الاتصال وحاول لاحقاً.</p>';
+  return '<div class="update-block"><div class="update-head"><span>⬆️ تحديث التطبيق</span> <b dir="ltr">v' + APP_VERSION_NAME + '</b></div>'
+    + `<p class="hint" style="margin:6px 0 0">النسخة الحالية المثبتة: <b dir="ltr">${APP_VERSION_NAME}</b> (كود ${APP_VERSION_CODE})</p>`
+    + line
+    + `<div style="margin-top:10px"><button class="glass-btn" id="checkUpdateBtn" data-action="check-update"${s === 'checking' ? ' disabled' : ''}>🔄 التحقق من وجود تحديث</button></div></div>`;
+}
+function resetUpdateCheck() {
+  updateState = { status: 'idle', remote: null };
+  updateAutoChecked = false;
+  updateSheetLocked = false;
+  closeUpdateAlert();
 }
 function downloadFile(name, content, type) {
   const blob = new Blob([content], { type: type || 'application/json' });
@@ -1770,9 +1949,9 @@ async function init() {
   // تبدأ الصفحة من موضع منزاح (WebView قديم) يخفي الشاشة عن العين.
   try { window.scrollTo(0, 0); } catch (e) {}
   const sp = $('#splash'); if (sp) sp.classList.remove('gone');
-  $('#splash-enter').addEventListener('click', () => $('#splash').classList.add('gone'));
+  $('#splash-enter').addEventListener('click', () => { $('#splash').classList.add('gone'); maybeAutoCheckUpdate(); });
   // v1.2: النقر في أي مكان على شاشة البداية يغلقها (مثل معاينة الويب)
-  if (sp) sp.addEventListener('click', () => sp.classList.add('gone'));
+  if (sp) sp.addEventListener('click', () => { sp.classList.add('gone'); maybeAutoCheckUpdate(); });
   // v1.2: معاينة صورة البيت — إغلاق، حفظ حقيقي، مشاركة (ثانوية)
   const vim = $('#verse-img-modal');
   if (vim) {
@@ -1948,8 +2127,42 @@ function wireTopIcoTips() {
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => document.addEventListener(ev, hideIcoTip));
   document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.top-ico')) hideIcoTip(); }, true);
   document.addEventListener('scroll', hideIcoTip, true);
+  // v1.8: فحص التحديث — أزرار بطاقة الدعم (تُعاد كتابتها مع كل renderSettings)
+  // ونافذة التنبيه (محتواها ديناميكي)، بتفويض النقر لا بربط مباشر.
+  const updModal = $('#update-modal');
+  if (updModal) {
+    updModal.addEventListener('click', e => {
+      if (e.target === updModal) { if (!updateSheetLocked) closeUpdateAlert(); return; }
+      const b = e.target.closest('[data-action]');
+      if (!b) return;
+      if (b.dataset.action === 'ignore-update') ignoreUpdateVersion();
+      else if (b.dataset.action === 'update-later') closeUpdateAlert();
+    });
+  }
+  const settingsView = $('#view-settings');
+  if (settingsView) {
+    settingsView.addEventListener('click', e => {
+      const b = e.target.closest('[data-action]');
+      if (!b) return;
+      if (b.dataset.action === 'check-update') checkForUpdate({ manual: true });
+      else if (b.dataset.action === 'ignore-update') ignoreUpdateVersion();
+    });
+  }
+  window.addEventListener('online', maybeAutoCheckUpdate); // v1.8: عودة الاتصال تفعّل الفحص التلقائي (مرة واحدة لكل تشغيل)
+  maybeAutoCheckUpdate(); // v1.8: الفحص التلقائي عند الإطلاق
 }
 
 document.addEventListener('DOMContentLoaded', init);
 // jsdom / بيئات الاختبار: قد لا يُطلق DOMContentLoaded بالشكل المعتاد
 if (document.readyState !== 'loading') init();
+// v1.8: مقبض اختبار لفحص التحديث (على نمط __mukhtaratState) — قراءة
+// واستدعاء للاختبارات فقط، لا يُستعمل داخل التطبيق نفسه.
+window.__mukhtaratUpdate = {
+  APP_VERSION_CODE, APP_VERSION_NAME, UPDATE_URL, UPDATE_TIMEOUT_MS,
+  checkForUpdate, maybeAutoCheckUpdate, maybeShowUpdateAlert, showUpdateAlert,
+  closeUpdateAlert, ignoreUpdateVersion, isUpdateIgnored, parseUpdateInfo,
+  updateBlockHtml, resetUpdateCheck,
+  getUpdateState: () => updateState,
+  isUpdateAutoChecked: () => updateAutoChecked,
+  isUpdateSheetLocked: () => updateSheetLocked,
+};
